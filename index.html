@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediExplain AI | Understand Your Prescription</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Animated medical wallpaper -->
+<div id="live-wallpaper">
+    <span class="wallpaper-blob blob-one"></span>
+    <span class="wallpaper-blob blob-two"></span>
+    <span class="wallpaper-blob blob-three"></span>
+    <span class="wallpaper-blob blob-four"></span>
+    <canvas id="medicalCanvas"></canvas>
+</div>
+
+<!-- LOGIN / SIGN UP SCREEN -->
+<section class="auth-section" id="loginScreen">
+    <div class="auth-card">
+
+        <div class="logo">✚ MediExplain<span> AI</span></div>
+
+        <span class="tag">YOUR HEALTHCARE COMPANION</span>
+
+        <h1 id="authTitle">Welcome Back!</h1>
+        <p id="authSubtitle">Login to understand your prescription easily.</p>
+
+        <form id="authForm">
+
+            <div id="authNameField" hidden>
+                <label for="authName">Full Name</label>
+                <input
+                    type="text"
+                    id="authName"
+                    placeholder="Enter your full name"
+                    autocomplete="name">
+            </div>
+
+            <label for="authEmail">Email Address</label>
+            <input
+                type="email"
+                id="authEmail"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required>
+
+            <label for="authPassword">Password</label>
+            <input
+                type="password"
+                id="authPassword"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+
+            <label class="show-password">
+                <input type="checkbox" id="showPassword">
+                Show password
+            </label>
+
+            <p id="authMessage" role="status"></p>
+
+            <button type="button" class="primary-btn" id="authSubmitBtn">
+                Login →
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            <span id="authSwitchText">Don't have an account?</span>
+            <button type="button" id="toggleAuthMode">Sign Up</button>
+        </p>
+
+        <p class="auth-note">
+            Your prescription information should always be confirmed
+            with a qualified healthcare professional.
+        </p>
+
+    </div>
+</section>
+
+<!-- EXISTING MEDIEXPLAIN AI WEBSITE -->
+<div id="appContent" hidden>
+
+<header class="navbar">
+    <div class="logo">✚ MediExplain<span> AI</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#upload">Upload</a>
+        <a href="#about">About</a>
+    </nav>
+    <div>
+        <button type="button" id="logoutBtn">Logout</button>
+        <a href="#upload" class="nav-btn">Get Started →</a>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">✦ AI POWERED HEALTHCARE ASSISTANT</span>
+
+        <h1>Your Prescription.<br>
+        <span>Made Understandable.</span></h1>
+
+        <p>
+            Understand your medicines in simple language.
+            Upload your prescription and explore an easier
+            way to understand healthcare instructions.
+        </p>
+
+        <a href="#upload" class="primary-btn">Explain My Prescription →</a>
+
+        <div class="trust">
+            <span>✓ Simple explanations</span>
+            <span>✓ 3 Indian languages</span>
+            <span>✓ Voice support</span>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <div class="card-icon">✚</div>
+        <h3>Healthcare, made simple.</h3>
+        <p>Complex medical information deserves clear explanations.</p>
+
+        <div class="mini-card">
+            <span>🌐</span>
+            <div>
+                <strong>Language Support</strong>
+                <small>English · ಕನ್ನಡ · हिंदी</small>
+            </div>
+        </div>
+
+        <div class="mini-card">
+            <span>🔊</span>
+            <div>
+                <strong>Voice Assistance</strong>
+                <small>Listen to explanations</small>
+            </div>
+        </div>
+
+        <div class="mini-card">
+            <span>🎬</span>
+            <div>
+                <strong>Visual Learning</strong>
+                <small>Learn through storytelling</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="section-heading">
+        <span class="tag">WHAT WE OFFER</span>
+        <h2>Healthcare without confusion.</h2>
+        <p>Everything you need to understand your prescription better.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <span>📄</span>
+            <h3>Prescription Upload</h3>
+            <p>Upload a prescription image for analysis.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>🤖</span>
+            <h3>AI Explanation</h3>
+            <p>Understand available prescription information in simple words.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>🌍</span>
+            <h3>Local Languages</h3>
+            <p>Explore explanations in English, Kannada and Hindi.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>🔊</span>
+            <h3>Voice Assistant</h3>
+            <p>Listen to explanations using voice support.</p>
+        </div>
+    </div>
+</section>
+
+<section class="upload-section" id="upload">
+    <div class="section-heading">
+        <span class="tag">SMART PRESCRIPTION READER</span>
+        <h2>Let's understand your prescription.</h2>
+        <p>Upload a clear prescription image to get started.</p>
+    </div>
+
+    <div class="upload-box">
+        <div class="upload-icon">☁</div>
+        <h3>Upload your prescription</h3>
+        <p>Choose an image from your device (JPG, PNG).</p>
+
+        <input type="file" id="prescription" accept="image/png,image/jpeg">
+
+        <img id="preview" alt="Prescription preview">
+
+        <button class="primary-btn" id="analyzeBtn">
+            Analyze Prescription →
+        </button>
+
+        <p id="status"></p>
+    </div>
+</section>
+
+<section class="result-section">
+    <div class="section-heading">
+        <span class="tag">YOUR EXPLANATION</span>
+        <h2>Understand it your way.</h2>
+    </div>
+
+    <div class="result-box">
+        <label for="language">Choose your language</label>
+
+        <select id="language">
+            <option value="en">English</option>
+            <option value="kn">Kannada</option>
+            <option value="hi">Hindi</option>
+        </select>
+
+        <div id="explanation">
+            Your prescription explanation will appear here.
+        </div>
+
+        <div class="action-buttons">
+            <button id="listenBtn">🔊 Listen</button>
+            <button id="stopBtn">■ Stop</button>
+            <button id="downloadBtn">↓ Download</button>
+            <button id="printBtn">Print</button>
+            <button id="clearBtn">Clear</button>
+        </div>
+    </div>
+</section>
+
+<section class="story-section">
+    <div class="section-heading">
+        <span class="tag">LEARN VISUALLY</span>
+        <h2>Your prescription as a story.</h2>
+        <p>Explore seven educational scenes about understanding prescriptions.</p>
+    </div>
+
+    <div id="story" class="story-grid"></div>
+</section>
+
+<section class="question-section">
+    <div class="section-heading">
+        <span class="tag">AI QUESTION ASSISTANT</span>
+        <h2>Have a question?</h2>
+        <p>Ask about the explanation displayed above.</p>
+    </div>
+
+    <div class="question-box">
+        <input
+            type="text"
+            id="question"
+            placeholder="Type your question here...">
+
+        <button id="askBtn" class="primary-btn">Ask →</button>
+
+        <div id="answer"></div>
+    </div>
+</section>
+
+<section class="disclaimer" id="about">
+    <strong>⚕ Medical Safety Notice</strong>
+    <p>
+        MediExplain AI is an educational prototype.
+        It does not diagnose medical conditions or prescribe treatment.
+        Always confirm medicine names and instructions with your doctor
+        or pharmacist. Unclear prescription details require professional
+        confirmation.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <div class="logo">✚ MediExplain AI</div>
+    <p>Making healthcare easier to understand.</p>
+    <small>Built for HACKFIZZ 1.0 | SDG 3: Good Health and Well-being</small>
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+<script src="background.js"></script>
+
+</body>
+</html>

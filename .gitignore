@@ -1,0 +1,9 @@
+.env
+**/.env
+users.db
+**/users.db
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
